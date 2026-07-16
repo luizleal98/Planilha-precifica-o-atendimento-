@@ -2,4 +2,9 @@ node_modules/
 dist/
 .env
 *.db
-*.xlsx.tmp
+*.log
+*.tmp
+backend/src/*.js
+backend/src/*.js.map
+backend/src/*.d.ts
+backend/src/*.d.ts.map

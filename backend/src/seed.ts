@@ -4,7 +4,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 async function seed() {
-  console.log('Starting Seeding...');
+  console.log('Starting Seeding with Custom Credentials...');
   initDatabase();
 
   const db = getDb();
@@ -20,18 +20,21 @@ async function seed() {
   stmtParam.run('owner_phone', '(24) 99222-7277');
   stmtParam.run('owner_email', 'luizhenriquedelimaleal@gmail.com');
 
-  // 2. Seed Users
-  const passwordHash = await bcrypt.hash('123456', 10);
+  // 2. Seed Users - Custom Admin Credentials
+  const passwordHashAdmin = await bcrypt.hash('felipe210492#', 10);
+  const passwordHashOthers = await bcrypt.hash('123456', 10);
+
   const insertUser = db.prepare(`
-    INSERT OR IGNORE INTO users (id, username, password, name, role)
+    INSERT OR REPLACE INTO users (id, username, password, name, role)
     VALUES (?, ?, ?, ?, ?)
   `);
-  insertUser.run('u1', 'admin', passwordHash, 'Luiz Henrique de Lima Leal', 'Administrador');
-  insertUser.run('u2', 'nurse', passwordHash, 'Enfermeira Mariana', 'Enfermeiro');
-  insertUser.run('u3', 'tech', passwordHash, 'Técnico João', 'Técnico');
-  insertUser.run('u4', 'assistant', passwordHash, 'Assistente Ana', 'Assistente');
-  insertUser.run('u5', 'finance', passwordHash, 'Financeiro Carlos', 'Financeiro');
-  insertUser.run('u6', 'visitor', passwordHash, 'Visitante Bruno', 'Somente leitura');
+
+  insertUser.run('u1', 'luizhenriquedelimaleal@gmail.com', passwordHashAdmin, 'Luiz Henrique de Lima Leal', 'Administrador');
+  insertUser.run('u2', 'nurse', passwordHashOthers, 'Enfermeira Mariana', 'Enfermeiro');
+  insertUser.run('u3', 'tech', passwordHashOthers, 'Técnico João', 'Técnico');
+  insertUser.run('u4', 'assistant', passwordHashOthers, 'Assistente Ana', 'Assistente');
+  insertUser.run('u5', 'finance', passwordHashOthers, 'Financeiro Carlos', 'Financeiro');
+  insertUser.run('u6', 'visitor', passwordHashOthers, 'Visitante Bruno', 'Somente leitura');
 
   // 3. Seed Suppliers
   const insertSupplier = db.prepare(`
@@ -250,7 +253,7 @@ async function seed() {
     VALUES (?, ?, ?, ?, ?)
   `);
   insertLog.run('l1', 'u1', 'SYSTEM_INITIALIZATION', 'Banco de dados criado e inicializado com sucesso.', '2026-07-15 09:00:00');
-  insertLog.run('l2', 'u1', 'USER_SEED', 'Usuários e permissões padrão configurados no sistema.', '2026-07-15 09:01:00');
+  insertLog.run('l2', 'u1', 'USER_SEED', 'Usuários e permissões padrão configurados no sistema com as novas credenciais personalizadas.', '2026-07-15 09:01:00');
   insertLog.run('l3', 'u1', 'MATERIALS_SEED', '61 itens de materiais importados da planilha com preços do Mercado Livre.', '2026-07-15 09:05:00');
 
   console.log('Seeding completed successfully!');
